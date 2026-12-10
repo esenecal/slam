@@ -7,7 +7,7 @@ from simulator.environment.environment import Environment
 class PlotSim:
     def __init__(self, interval: int):
         """Create a PlotSim for creating simulator animations.
-        
+
         Attributes:
         - interval: the interval in ms of the animation."""
         self.interval = interval
@@ -27,7 +27,7 @@ class PlotSim:
                 (r.lower_left.x, r.lower_left.y),
                 width=rect_w,
                 height=rect_h,
-                color="black"
+                color="black",
             )
             self.ax.add_patch(rect)
 
@@ -36,10 +36,6 @@ class PlotSim:
         self.ax.set_ylim(env.bottom_bound, env.top_bound)
 
         self.ax.set_box_aspect(1)
-
-    def plot_step(self):
-        """Called each step."""
-        pass
 
     def show_plot(self):
 

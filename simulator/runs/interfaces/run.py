@@ -3,12 +3,11 @@ from abc import ABC, abstractmethod
 from simulator.agent.agent import Agent
 from simulator.environment.environment import Environment
 from simulator.logger.logger import Logger
-from simulator.plotting.plot_sim import PlotSim
 
 
 class Run(ABC):
     """Provides basic structure for a simulation run.
-    
+
     A run is a specific configuration for the simulation. For instance, a mapping run only
     performs mapping. A localization run performs only localization. Etc.
     """
@@ -18,10 +17,11 @@ class Run(ABC):
     agent: Agent
     num_steps: int
     logger: Logger
-    plotter: PlotSim
 
     @abstractmethod
-    def __init__(self, env: Environment, agent: Agent, num_steps: int, logger: Logger, plotter: PlotSim) -> None:
+    def __init__(
+        self, env: Environment, agent: Agent, num_steps: int, logger: Logger
+    ) -> None:
         pass
 
     @abstractmethod

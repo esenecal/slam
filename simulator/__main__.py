@@ -2,7 +2,6 @@ from simulator.agent.agent import Agent
 from simulator.environment.environment import Environment
 from simulator.environment.schema.rectangle_obstacle import RectangleObstacle
 from simulator.logger.logger import Logger
-from simulator.plotting.plot_sim import PlotSim
 from simulator.runs.interfaces.run import Run
 from simulator.runs.mapping_run import MappingRun
 from simulator.schema.coords import Coords
@@ -22,7 +21,6 @@ def main():
     agent = Agent(Coords(0, 0), 0.1)
 
     # Plotting
-    plotter = PlotSim(200)
 
     # number of steps for the sim.
     num_steps = 100
@@ -32,7 +30,6 @@ def main():
         agent=agent,
         num_steps=num_steps,
         logger=Logger("logs", "mapping"),
-        plotter=plotter,
     )
 
     run.init()
