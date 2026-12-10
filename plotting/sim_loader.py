@@ -1,6 +1,7 @@
 import csv
 import re
 
+from plotting.schema.environment_config import EnvironmentConfig
 from plotting.schema.state_data import StateData
 from simulator.environment.environment import Environment
 from simulator.environment.schema.rectangle_obstacle import RectangleObstacle
@@ -19,7 +20,7 @@ class SimLoader:
         # dialect--the expected format of the env file.
         csv.register_dialect('')
 
-    def read_env(self) -> Environment:
+    def read_env(self) -> EnvironmentConfig:
         """Read the env.csv log file and return an Environment object. 
         
         agent_location is left at 0,0 as this env object is only meant to hold configuration data, not state data.
@@ -32,8 +33,10 @@ class SimLoader:
             
             # 2nd row defines bounds.
             # https://stackoverflow.com/questions/379906/how-do-i-parse-a-string-to-a-float-or-int
-            env_width = int(float(row_list[1][3])) * 2
-            env_height = int(float(row_list[1][2])) * 2
+            bottom_bound = int(float(row_list[1][0]))
+            left_bound = int(float(row_list[1][1]))
+            top_bound = int(float(row_list[1][2]))
+            right_bound = int(float(row_list[1][3]))
 
             obstacles: set[RectangleObstacle] = set()
             # iterate and construct obstacles.
@@ -44,7 +47,13 @@ class SimLoader:
                 obstacles.add(RectangleObstacle(lower_left, upper_right))
 
             # agent location does not matter here.
-            return Environment(env_width, env_height, Coords(0,0), obstacles)
+            return EnvironmentConfig(
+                bottom_bound=bottom_bound,
+                left_bound=left_bound,
+                top_bound=top_bound,
+                right_bound=right_bound,
+                obstacles=obstacles
+                )
 
     def read_state(self) -> StateData:
         """Read the state.csv log file and return two lists, one of the agent_location and other of the location_belief.

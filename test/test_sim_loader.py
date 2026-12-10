@@ -1,7 +1,9 @@
 import pytest
 
+from plotting.schema.environment_config import EnvironmentConfig
 from plotting.schema.state_data import StateData
 from plotting.sim_loader import SimLoader
+from simulator.environment.schema.rectangle_obstacle import RectangleObstacle
 from simulator.schema.coords import Coords
 from test.sim_loader_output.test_1_output import test_1_output
 
@@ -44,3 +46,24 @@ def test_read_state_wrong_len():
     # https://stackoverflow.com/questions/23337471/how-do-i-properly-assert-that-an-exception-gets-raised-in-pytest
     with pytest.raises(ValueError):
         loader.read_state()
+
+def test_read_env():
+
+    loader = SimLoader("test/sim_loader_input", "test_1")
+
+    env_data = loader.read_env()
+    print(env_data)
+
+    assert env_data.bottom_bound == -8
+    assert env_data.left_bound == -8
+    assert env_data.top_bound == 8
+    assert env_data.right_bound == 8
+    assert env_data.obstacles == {
+        RectangleObstacle(Coords(-2,3), Coords(4,4)),
+        RectangleObstacle(Coords(-5,-2), Coords(-4,1)),
+        RectangleObstacle(Coords(2,-4), Coords(3,-2)),
+        RectangleObstacle(Coords(-4,-4), Coords(-3,-3)),
+        RectangleObstacle(Coords(-2,-3), Coords(0,-2)),
+    }
+
+    
