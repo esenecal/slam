@@ -20,6 +20,7 @@ class MappingRun(Run):
 
     def init(self) -> None:
         self.plotter.plot_environment(self.env)
+        self.logger.log_environment(self.env)
 
     def run(self) -> None:
         """Main simulation loop."""
@@ -33,10 +34,15 @@ class MappingRun(Run):
             # execute this move
             move_agent(self.env, next_move, None)
 
+            # log
+            self.logger.log_step(i, self.env, self.agent)
+
             if i % 10 == 0:
                 print("Step: " + str(i))
+
         print("End sim")
 
     def end(self) -> None:
         """Final tasks to be completed after the main simulation run."""
+        self.logger.close()
         self.plotter.show_plot()

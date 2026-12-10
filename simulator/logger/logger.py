@@ -1,5 +1,6 @@
 import csv
 
+from simulator.agent.agent import Agent
 from simulator.environment.environment import Environment
 
 
@@ -9,6 +10,17 @@ class Logger:
         # https://docs.python.org/3/library/csv.html
 
         self.file_path = root_path + "/" + output_filename
+
+        self.state_csv = open(self.file_path + "_state", 'w', newline='')
+        self.state_writer = csv.writer(self.state_csv)
+
+        # Initial description
+        self.state_writer.writerow(["step", "agent_location", "location_belief"])
+
+    def close(self):
+        # example code this was based off of was provided by google search AI.
+        if not self.state_csv.closed:
+            self.state_csv.close()
 
     def log_environment(self, env: Environment):
         """Called once at the beginning of the run to log environment data"""
@@ -23,3 +35,7 @@ class Logger:
             env_writer.writerow(["RectangleObstacle", "lower_left", "upper_left", "upper_right", "upper_left"])
             for o in env.obstacles:
                 env_writer.writerow(["RO", o.lower_left, o.upper_left, o.upper_right, o.upper_left])
+
+    def log_step(self, step: int, env: Environment, agent: Agent):
+        # log the state at one step.
+        self.state_writer.writerow([step, env.agent_location, agent.location_belief])
