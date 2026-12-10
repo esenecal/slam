@@ -21,16 +21,18 @@ def move_agent(
 
     dist = move.distance + noise
 
-    # Depending on direction, return
+    # Depending on direction, return the new coordinate.
+    # round the result to 5 decimal places. This is to ensure some sort of accuracy but also
+    # discourage floating point errors.
     match move.direction.value:
         case Cardinal.NORTH:
-            new = Coords(prev.x, prev.y + dist)
+            new = Coords(prev.x, round(prev.y + dist, 5))
         case Cardinal.EAST:
-            new = Coords(prev.x + dist, prev.y)
+            new = Coords(round(prev.x + dist, 5), prev.y)
         case Cardinal.SOUTH:
-            new = Coords(prev.x, prev.y - dist)
+            new = Coords(prev.x, round(prev.y - dist, 5))
         case Cardinal.EAST:
-            new = Coords(prev.x - dist, prev.y)
+            new = Coords(round(prev.x - dist, 5), prev.y)
         case _:
             raise ValueError("Cardinal direction not in move.")
 
