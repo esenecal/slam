@@ -21,13 +21,17 @@ class Run(ABC):
     plotter: PlotSim
 
     @abstractmethod
-    def init(self) -> None:
+    def __init__(self, env: Environment, agent: Agent, num_steps: int, logger: Logger, plotter: PlotSim) -> None:
         pass
+
+    @abstractmethod
+    def init(self) -> None:
+        """Initial tasks to be performed prior to the simulation run."""
 
     @abstractmethod
     def run(self) -> None:
-        pass
+        """Main simulation loop."""
 
     @abstractmethod
     def end(self) -> None:
-        pass
+        """Final tasks to be completed after the main simulation run."""

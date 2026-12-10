@@ -8,7 +8,9 @@ from simulator.runs.interfaces.run import Run
 class MappingRun(Run):
     
     def __init__(self, env: Environment, agent: Agent, num_steps: int, logger: Logger, plotter: PlotSim):
-
+        """Initialize a mapping run, in which an agent maps an unknown environment. The agent knows 
+        its location.
+        """
         self.env = env
         self.agent = agent
         self.num_steps = num_steps
@@ -16,7 +18,6 @@ class MappingRun(Run):
         self.plotter = plotter
 
     def init(self) -> None:
-        """Initial tasks to be performed prior to the simulation run."""
         self.plotter.plot_environment(self.env)
 
     def run(self) -> None:
