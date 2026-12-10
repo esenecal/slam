@@ -4,7 +4,7 @@ from simulator.environment.schema.rectangle_obstacle import RectangleObstacle
 
 
 @dataclass(kw_only=True)
-class EnvironmentConfig:
+class EnvironmentData:
     """Environment data except for changing agent data."""
     bottom_bound: int
     top_bound: int

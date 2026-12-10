@@ -1,7 +1,5 @@
 import pytest
 
-from plotting.schema.environment_config import EnvironmentConfig
-from plotting.schema.state_data import StateData
 from plotting.sim_loader import SimLoader
 from simulator.environment.schema.rectangle_obstacle import RectangleObstacle
 from simulator.schema.coords import Coords

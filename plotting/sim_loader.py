@@ -1,7 +1,7 @@
 import csv
 import re
 
-from plotting.schema.environment_config import EnvironmentConfig
+from plotting.schema.environment_data import EnvironmentData
 from plotting.schema.state_data import StateData
 from simulator.environment.schema.rectangle_obstacle import RectangleObstacle
 from simulator.schema.coords import Coords
@@ -18,7 +18,7 @@ class SimLoader:
         # dialect--the expected format of the env file.
         csv.register_dialect("")
 
-    def read_env(self) -> EnvironmentConfig:
+    def read_env(self) -> EnvironmentData:
         """Read the env.csv log file and return an Environment object.
 
         agent_location is left at 0,0 as this env object is only meant to hold configuration data, not state data.
@@ -45,7 +45,7 @@ class SimLoader:
                 obstacles.add(RectangleObstacle(lower_left, upper_right))
 
             # agent location does not matter here.
-            return EnvironmentConfig(
+            return EnvironmentData(
                 bottom_bound=bottom_bound,
                 left_bound=left_bound,
                 top_bound=top_bound,
