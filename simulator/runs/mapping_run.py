@@ -32,5 +32,3 @@ class MappingRun(Run):
     def end(self) -> None:
         """Final tasks to be completed after the main simulation run."""
         self.plotter.show_plot()
-
-    
