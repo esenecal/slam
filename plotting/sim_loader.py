@@ -41,6 +41,9 @@ class SimLoader:
             # agent location does not matter here.
             return Environment(env_width, env_height, Coords(0,0), obstacles)
 
+    def read_state(self) -> None:
+        pass
+
 
     @staticmethod
     def convert_str_to_coords(string: str) -> Coords:

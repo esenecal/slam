@@ -11,7 +11,7 @@ class Logger:
 
         self.file_path = root_path + "/" + output_filename
 
-        self.state_csv = open(self.file_path + "_state", 'w', newline='')
+        self.state_csv = open(self.file_path + "_state.csv", 'w', newline='')
         self.state_writer = csv.writer(self.state_csv)
 
         # Initial description
