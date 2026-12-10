@@ -15,6 +15,7 @@ def test_convert():
 
     assert conversion == Coords(1234.9485, -11.1236676)
 
+
 def test_convert_whole_numbers():
 
     string = "(0,-11)"
@@ -22,12 +23,14 @@ def test_convert_whole_numbers():
 
     assert conversion == Coords(0, -11)
 
+
 def test_convert_leading_zero():
 
     string = "(01234,-001.1)"
     conversion = SimLoader.convert_str_to_coords(string)
 
     assert conversion == Coords(1234, -1.1)
+
 
 def test_read_state():
 
@@ -39,6 +42,7 @@ def test_read_state():
 
     assert state_data == test_1_output
 
+
 def test_read_state_wrong_len():
 
     loader = SimLoader("test/sim_loader_input", "test_2")
@@ -46,6 +50,7 @@ def test_read_state_wrong_len():
     # https://stackoverflow.com/questions/23337471/how-do-i-properly-assert-that-an-exception-gets-raised-in-pytest
     with pytest.raises(ValueError):
         loader.read_state()
+
 
 def test_read_env():
 
@@ -59,11 +64,9 @@ def test_read_env():
     assert env_data.top_bound == 8
     assert env_data.right_bound == 8
     assert env_data.obstacles == {
-        RectangleObstacle(Coords(-2,3), Coords(4,4)),
-        RectangleObstacle(Coords(-5,-2), Coords(-4,1)),
-        RectangleObstacle(Coords(2,-4), Coords(3,-2)),
-        RectangleObstacle(Coords(-4,-4), Coords(-3,-3)),
-        RectangleObstacle(Coords(-2,-3), Coords(0,-2)),
+        RectangleObstacle(Coords(-2, 3), Coords(4, 4)),
+        RectangleObstacle(Coords(-5, -2), Coords(-4, 1)),
+        RectangleObstacle(Coords(2, -4), Coords(3, -2)),
+        RectangleObstacle(Coords(-4, -4), Coords(-3, -3)),
+        RectangleObstacle(Coords(-2, -3), Coords(0, -2)),
     }
-
-    

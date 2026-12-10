@@ -3,26 +3,24 @@ import re
 
 from plotting.schema.environment_config import EnvironmentConfig
 from plotting.schema.state_data import StateData
-from simulator.environment.environment import Environment
 from simulator.environment.schema.rectangle_obstacle import RectangleObstacle
 from simulator.schema.coords import Coords
 
 
 class SimLoader:
-
     def __init__(self, path: str, base_name: str) -> None:
         """Load simlation data from a csv and convert it to Python objects."""
 
         # https://docs.python.org/3/library/csv.html
-        
+
         self.stub = path + "/" + base_name
 
         # dialect--the expected format of the env file.
-        csv.register_dialect('')
+        csv.register_dialect("")
 
     def read_env(self) -> EnvironmentConfig:
-        """Read the env.csv log file and return an Environment object. 
-        
+        """Read the env.csv log file and return an Environment object.
+
         agent_location is left at 0,0 as this env object is only meant to hold configuration data, not state data.
         """
 
@@ -30,7 +28,7 @@ class SimLoader:
         with open(self.stub + "_env.csv") as e:
             row_list = list(csv.reader(e))
             # https://stackoverflow.com/questions/3790848/how-can-i-create-a-list-of-elements-from-an-iterator-convert-the-iterator-to-a
-            
+
             # 2nd row defines bounds.
             # https://stackoverflow.com/questions/379906/how-do-i-parse-a-string-to-a-float-or-int
             bottom_bound = int(float(row_list[1][0]))
@@ -52,12 +50,12 @@ class SimLoader:
                 left_bound=left_bound,
                 top_bound=top_bound,
                 right_bound=right_bound,
-                obstacles=obstacles
-                )
+                obstacles=obstacles,
+            )
 
     def read_state(self) -> StateData:
         """Read the state.csv log file and return two lists, one of the agent_location and other of the location_belief.
-        
+
         Returns
         - state_data: StateData object
         """
@@ -71,23 +69,19 @@ class SimLoader:
                 row = row_list[i]
                 try:
                     # Get, convert, and add agent_location.
-                    agent_loc_steps.append(
-                        self.convert_str_to_coords(row[1])
-                    )
+                    agent_loc_steps.append(self.convert_str_to_coords(row[1]))
                     # Get, convert, and add location_belief.
-                    loc_belief_steps.append(
-                        self.convert_str_to_coords(row[2])
-                    )
+                    loc_belief_steps.append(self.convert_str_to_coords(row[2]))
                 except IndexError:
-                    raise ValueError("Number of steps for agent_location and location_belief are not the same.")
-        
-        
+                    raise ValueError(
+                        "Number of steps for agent_location and location_belief are not the same."
+                    )
+
         # # Ensure the two lists are the same length.
         # if len(agent_loc_steps) != len(loc_belief_steps):
         #     raise ValueError("Number of steps for agent_location and location_belief are not the same.")
 
         return StateData(agent_loc_steps, loc_belief_steps)
-
 
     @staticmethod
     def convert_str_to_coords(string: str) -> Coords:
@@ -108,4 +102,3 @@ class SimLoader:
         y = float(x_y[1])
 
         return Coords(x, y)
-        

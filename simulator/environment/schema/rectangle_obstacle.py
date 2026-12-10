@@ -19,7 +19,7 @@ class RectangleObstacle:
         Upper left: (a, d)
         Lower right: (c, b)
         """
-        
+
         self.lower_left: Coords = lower_left
         self.upper_right: Coords = upper_right
         self.upper_left: Coords = Coords(self.lower_left.x, self.upper_right.y)
@@ -31,13 +31,17 @@ class RectangleObstacle:
         if not isinstance(value, RectangleObstacle):
             return NotImplemented
 
-        return (self.lower_left == value.lower_left and
-                self.upper_right == value.upper_right and
-                self.upper_left == value.upper_left and
-                self.lower_right == value.lower_right)
+        return (
+            self.lower_left == value.lower_left
+            and self.upper_right == value.upper_right
+            and self.upper_left == value.upper_left
+            and self.lower_right == value.lower_right
+        )
 
     def __hash__(self) -> int:
-        return hash((self.lower_right, self.upper_right, self.upper_left, self.lower_right))
+        return hash(
+            (self.lower_right, self.upper_right, self.upper_left, self.lower_right)
+        )
 
     def __repr__(self) -> str:
         return f"RO({self.lower_left},{self.upper_left},{self.upper_right},{self.lower_right})"
