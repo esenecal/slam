@@ -1,6 +1,7 @@
 from simulator.agent.agent import Agent
 from simulator.environment.environment import Environment
 from simulator.logger.logger import Logger
+from simulator.model.move_agent import move_agent
 from simulator.plotting.plot_sim import PlotSim
 from simulator.runs.interfaces.run import Run
 
@@ -25,6 +26,13 @@ class MappingRun(Run):
 
         print("Begin sim")
         for i in range(self.num_steps):
+
+            # select next movement for the agent
+            next_move = self.agent.select_move()
+
+            # execute this move
+            move_agent(self.env, next_move, None)
+
             if i % 10 == 0:
                 print("Step: " + str(i))
         print("End sim")
