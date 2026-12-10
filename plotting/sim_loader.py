@@ -1,6 +1,7 @@
 import csv
 import re
 
+from plotting.schema.state_data import StateData
 from simulator.environment.environment import Environment
 from simulator.environment.schema.rectangle_obstacle import RectangleObstacle
 from simulator.schema.coords import Coords
@@ -19,6 +20,10 @@ class SimLoader:
         csv.register_dialect('')
 
     def read_env(self) -> Environment:
+        """Read the env.csv log file and return an Environment object. 
+        
+        agent_location is left at 0,0 as this env object is only meant to hold configuration data, not state data.
+        """
 
         # Read information about the environment.
         with open(self.stub + "_env.csv") as e:
@@ -41,8 +46,38 @@ class SimLoader:
             # agent location does not matter here.
             return Environment(env_width, env_height, Coords(0,0), obstacles)
 
-    def read_state(self) -> None:
-        pass
+    def read_state(self) -> StateData:
+        """Read the state.csv log file and return two lists, one of the agent_location and other of the location_belief.
+        
+        Returns
+        - state_data: StateData object
+        """
+        agent_loc_steps: list[Coords] = []
+        loc_belief_steps: list[Coords] = []
+
+        with open(self.stub + "_state.csv") as s:
+            row_list = list(csv.reader(s))
+
+            for i in range(1, len(row_list)):
+                row = row_list[i]
+                try:
+                    # Get, convert, and add agent_location.
+                    agent_loc_steps.append(
+                        self.convert_str_to_coords(row[1])
+                    )
+                    # Get, convert, and add location_belief.
+                    loc_belief_steps.append(
+                        self.convert_str_to_coords(row[2])
+                    )
+                except IndexError:
+                    raise ValueError("Number of steps for agent_location and location_belief are not the same.")
+        
+        
+        # # Ensure the two lists are the same length.
+        # if len(agent_loc_steps) != len(loc_belief_steps):
+        #     raise ValueError("Number of steps for agent_location and location_belief are not the same.")
+
+        return StateData(agent_loc_steps, loc_belief_steps)
 
 
     @staticmethod

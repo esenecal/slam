@@ -22,7 +22,11 @@ class MappingRun(Run):
         """Main simulation loop."""
 
         print("Begin sim")
-        for i in range(self.num_steps):
+
+        # initial step
+        self.logger.log_step(0, self.env, self.agent)
+
+        for i in range(1, self.num_steps):
             # select next movement for the agent
             next_move = self.agent.select_move()
 
