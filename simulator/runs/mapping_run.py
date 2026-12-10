@@ -1,0 +1,35 @@
+from simulator.agent.agent import Agent
+from simulator.environment.environment import Environment
+from simulator.logger.logger import Logger
+from simulator.plotting.plot_sim import PlotSim
+from simulator.runs.interfaces.run import Run
+
+
+class MappingRun(Run):
+    
+    def __init__(self, env: Environment, agent: Agent, num_steps: int, logger: Logger, plotter: PlotSim):
+
+        self.env = env
+        self.agent = agent
+        self.num_steps = num_steps
+        self.logger = logger
+        self.plotter = plotter
+
+    def init(self) -> None:
+        """Initial tasks to be performed prior to the simulation run."""
+        self.plotter.plot_environment(self.env)
+
+    def run(self) -> None:
+        """Main simulation loop."""
+
+        print("Begin sim")
+        for i in range(self.num_steps):
+            if i % 10 == 0:
+                print("Step: " + str(i))
+        print("End sim")
+
+    def end(self) -> None:
+        """Final tasks to be completed after the main simulation run."""
+        self.plotter.show_plot()
+
+    
