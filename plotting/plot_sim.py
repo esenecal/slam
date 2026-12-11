@@ -1,4 +1,6 @@
-from matplotlib import animation, pyplot as plt
+import numpy as np
+from matplotlib import animation
+from matplotlib import pyplot as plt
 from matplotlib.patches import Rectangle
 
 from plotting.schema.environment_data import EnvironmentData
@@ -11,7 +13,9 @@ class PlotSim:
         """Create a PlotSim for creating simulator animations.
 
         Attributes:
-        - interval: the interval in ms of the animation."""
+        - interval: the interval in ms of the animation.
+        - sim_loader: the simulation loader object that reads the csv logs.
+        """
         self.interval = interval
 
         # Load the steps and whatnot
@@ -20,7 +24,11 @@ class PlotSim:
 
         # create matplotlib subplots.
         self.fig, self.ax = plt.subplots()
-        self.state_scat = self.ax.scatter([],[])
+
+
+        self.agent_loc_scat = self.ax.scatter([], [], c="blue", zorder=10)
+        self.loc_bel_scat = self.ax.scatter([], [], c="green", s=20, zorder=20)
+        self.ax.grid(True)
 
     def plot_environment(self) -> None:
         """Plot the environment as the background of the animation."""
@@ -47,7 +55,11 @@ class PlotSim:
 
     def plot_state(self, frame) -> None:
         """Plot an animation of the state."""
-        
+        agent_loc = self.state_data.agent_loc_steps[frame]
+        self.agent_loc_scat.set_offsets(np.array([agent_loc.x, agent_loc.y]))
+
+        loc_bel = self.state_data.loc_bel_steps[frame]
+        self.loc_bel_scat.set_offsets(np.array([loc_bel.x, loc_bel.y]))
 
     def save_animation(self, path: str, filename: str):
         ani = animation.FuncAnimation(
@@ -57,11 +69,10 @@ class PlotSim:
             frames=len(self.state_data.agent_loc_steps),
             interval=self.interval,
             # Google search AI suggested turning this on to smooth out the animation.
-            blit=False
+            blit=False,
         )
         # save file.
-        ani.save(filename=path + "/" + filename + ".gif",
-                 writer="pillow")
+        ani.save(filename=path + "/" + filename + ".gif", writer="pillow")
 
     def show_plot(self):
         plt.show()
