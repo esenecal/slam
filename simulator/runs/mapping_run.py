@@ -2,7 +2,9 @@ from simulator.agent.agent import Agent
 from simulator.environment.environment import Environment
 from simulator.logger.logger import Logger
 from simulator.model.move_agent import move_agent
+from simulator.model.sensor import sensor
 from simulator.runs.interfaces.run import Run
+from simulator.schema.heading import Cardinal, Heading
 
 
 class MappingRun(Run):
@@ -32,6 +34,12 @@ class MappingRun(Run):
 
             # execute this move
             move_agent(self.env, next_move, None)
+
+            # get new readings.
+            north = sensor(self.env, Heading(Cardinal.NORTH))
+            east = sensor(self.env, Heading(Cardinal.EAST))
+            south = sensor(self.env, Heading(Cardinal.SOUTH))
+            west = sensor(self.env, Heading(Cardinal.WEST))
 
             # log
             self.logger.log_step(i, self.env, self.agent)
