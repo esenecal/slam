@@ -1,5 +1,3 @@
-from dataclasses import dataclass
-
 from simulator.schema.coords import Coords
 
 
