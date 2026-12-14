@@ -35,24 +35,24 @@ def sensor(env: Environment, direction: Heading) -> SensorReading:
 
     # Depending on the direction, draw a line segment from the agent's location to the corresponding
     # world boundary
-    if direction == Cardinal.NORTH:
+    if direction.value == Cardinal.NORTH:
         scan = LineSegment(
             np.array([agent_loc.x, agent_loc.y]), np.array([agent_loc.x, env.top_bound])
         )
         scan_bound = Coords(agent_loc.x, env.top_bound)
-    elif direction == Cardinal.EAST:
+    elif direction.value == Cardinal.EAST:
         scan = LineSegment(
             np.array([agent_loc.x, agent_loc.y]),
             np.array([env.right_bound, agent_loc.y]),
         )
         scan_bound = Coords(env.right_bound, agent_loc.y)
-    elif direction == Cardinal.SOUTH:
+    elif direction.value == Cardinal.SOUTH:
         scan = LineSegment(
             np.array([agent_loc.x, agent_loc.y]),
             np.array([agent_loc.x, env.bottom_bound]),
         )
         scan_bound = Coords(agent_loc.x, env.bottom_bound)
-    elif direction == Cardinal.WEST:
+    elif direction.value == Cardinal.WEST:
         # west
         scan = LineSegment(
             np.array([agent_loc.x, agent_loc.y]),
