@@ -119,4 +119,4 @@ def sensor(env: Environment, direction: Heading) -> SensorReading:
     if isinstance(dist, np.float64):
         dist = dist.item()
 
-    return SensorReading(dist)
+    return SensorReading(dist, direction)
