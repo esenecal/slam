@@ -14,6 +14,9 @@ class Environment:
     ) -> None:
         """Initialize an environment with an agent location, bounds, and obstacle set."""
 
+        self.width = env_width
+        self.height = env_height
+
         # origin is at the center
         self.left_bound = -env_width / 2
         self.right_bound = env_width / 2

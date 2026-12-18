@@ -35,6 +35,9 @@ class MappingRun(Run):
             # execute this move
             move_agent(self.env, next_move, None)
 
+            # update location belief to be according to the movement.
+            self.agent.update_location_belief(next_move)
+
             # get new readings.
             north = sensor(self.env, Heading(Cardinal.NORTH))
             east = sensor(self.env, Heading(Cardinal.EAST))

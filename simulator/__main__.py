@@ -18,7 +18,7 @@ def main():
         RectangleObstacle(Coords(2, -4), Coords(3, -2)),
     }
     env = Environment(16, 16, Coords(0, 0), obstacles)
-    agent = Agent(Coords(0, 0), 0.1)
+    agent = Agent(Coords(0, 0), 0.1, 10, 10, env.width, env.height)
 
     # Plotting
 

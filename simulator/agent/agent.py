@@ -14,7 +14,7 @@ class Agent:
         speed: float,
         grid_y_num: int,
         grid_x_num: int,
-        env_length: int,
+        env_width: int,
         env_height: int,
     ) -> None:
         """Agent data.
@@ -31,11 +31,37 @@ class Agent:
         self.location_belief = location_belief
         self.speed = speed
         # Create an occupancy grid.
-        self.map = OccupancyGrid(grid_y_num, grid_x_num, env_length, env_height)
+        self.map = OccupancyGrid(grid_y_num, grid_x_num, env_width, env_height)
 
     def select_move(self) -> Move:
         """Return a move based on the agent's location.
 
         This is the planner."""
 
-        return Move(self.speed, Heading(Cardinal.NORTH))
+        return Move(self.speed, Heading(Cardinal.EAST))
+
+    def update_location_belief(self, move: Move) -> None:
+        """Update the location belief. Similar to the move_agent function, but takes in the perfect move planned by select_move, and adds no noise."""
+
+        # get previous agent location.
+        prev = self.location_belief
+    
+        dist = move.distance
+    
+        # Depending on direction, return the new coordinate.
+        # round the result to 5 decimal places. This is to ensure some sort of accuracy but also
+        # discourage floating point errors.
+        match move.direction.value:
+            case Cardinal.NORTH:
+                new = Coords(prev.x, round(prev.y + dist, 5))
+            case Cardinal.EAST:
+                new = Coords(round(prev.x + dist, 5), prev.y)
+            case Cardinal.SOUTH:
+                new = Coords(prev.x, round(prev.y - dist, 5))
+            case Cardinal.EAST:
+                new = Coords(round(prev.x - dist, 5), prev.y)
+            case _:
+                raise ValueError("Cardinal direction not in move.")
+    
+        # Update
+        self.location_belief = new

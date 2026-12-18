@@ -7,7 +7,7 @@ class OccupancyGrid:
     """Occupancy Grid."""
     grid: list[list[OccupancyNode]]
 
-    def __init__(self, num_rows: int, num_cols: int, env_length: int, env_height: int) -> None:
+    def __init__(self, num_rows: int, num_cols: int, env_width: int, env_height: int) -> None:
         """Create an occupancy grid, initialized with 0 values in each node. Grid is initialized as grid[y][x].
 
         0 means that the occupancy of the cell is unknown. A negative value indicates a likelihood of emptiness, and a positive value indicates
@@ -20,11 +20,11 @@ class OccupancyGrid:
             [OccupancyNode(0) for x in range(num_cols)] for y in range(num_rows)
         ]
 
-        self.env_length = env_length
+        self.env_width = env_width
         self.env_height = env_height
         # got this idea from a previous sim I have worked on for work.
         self.cell_height = env_height / num_rows
-        self.cell_length = env_length / num_cols
+        self.cell_width = env_width / num_cols
 
     def set_node(self, row: int, col: int, node: OccupancyNode) -> None:
         """Place an Occupancy node into the grid."""
