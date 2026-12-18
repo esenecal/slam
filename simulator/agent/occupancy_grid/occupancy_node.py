@@ -4,7 +4,7 @@ from typing import Any
 
 @dataclass
 class OccupancyNode:
-    """Contains a float from 0 to 1, the probability of something being in this node."""
+    """Contains a float from 0 to 1, the probability of something being in this node, and the bounds of the node."""
     probability: float
 
     def __init__(self, probability: float):
