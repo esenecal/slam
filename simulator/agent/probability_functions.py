@@ -17,6 +17,8 @@ def probability_empty(
     
     p_e = probability_empty_range(delta, R, R_min, epsilon) * probability_angle(theta, omega)
     # check probability value.
+
+    # concern: what about floating point errors?
     if p_e > 1 or p_e < 0:
         raise ValueError("Probability of empty must be between 0, 1, inclusive.")
     return p_e
@@ -68,7 +70,7 @@ def probability_occupied(delta: float, R: float, epsilon: float, theta: float, o
     omega: beam aperture
     """
 
-    p_o = probability_occupied_range(delta, R, epsilon) + probability_angle(theta, omega)
+    p_o = probability_occupied_range(delta, R, epsilon) * probability_angle(theta, omega)
     # check probability value.
     if p_o > 1 or p_o < 0:
         raise ValueError("Probability of occupied must be between 0, 1, inclusive.")
