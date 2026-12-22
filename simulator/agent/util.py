@@ -11,7 +11,6 @@ def calculate_theta(s: Coords, p: Coords, direction: Heading) -> float:
     p: node location
     """
     # Chat GPT-6 provided the equation for calculating theta given a direction vector and an axis vector.
-    # I was not aware of this equation, so I am grateful that it helped out here.
 
     if direction.value == Cardinal.NORTH or direction.value == Cardinal.SOUTH:
         axis_vector = np.array([0, 1])
