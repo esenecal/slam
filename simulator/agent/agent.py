@@ -1,9 +1,11 @@
 from simulator.agent.occupancy_grid.occupancy_grid import OccupancyGrid
-from simulator.agent.schema.hit_belief import HitBelief
+from simulator.agent.occupancy_grid.occupancy_node import OccupancyNode
 from simulator.schema.coords import Coords
 from simulator.schema.heading import Cardinal, Heading
 from simulator.schema.move import Move
 from simulator.schema.sensor_reading import SensorReading
+from simulator.schema.sonar_config import SonarConfig
+from simulator.util import dist_between_points
 
 
 class Agent:
@@ -18,6 +20,7 @@ class Agent:
         grid_x_num: int,
         env_width: int,
         env_height: int,
+        sonar_config: SonarConfig
     ) -> None:
         """Agent data.
 
@@ -34,8 +37,9 @@ class Agent:
         self.speed = speed
         # Create an occupancy grid.
         self.map = OccupancyGrid(grid_y_num, grid_x_num, env_width, env_height)
-        self.env_width = env_width
-        self.env_height = env_height
+
+        # Sensor configuration
+        self.sonar_config = sonar_config
 
     def select_move(self) -> Move:
         """Return a move based on the agent's location.
@@ -70,52 +74,32 @@ class Agent:
         # Update
         self.location_belief = new
 
-    def update_occupancy_line_reading(self, readings: list[SensorReading]) -> None:
-        """Update the occupancy map for sensor readings consisting of lines (not sonar cones)."""
-    
-        hits: list[HitBelief] = []
-        x = self.location_belief.x
-        y = self.location_belief.y
+    def update_occupancy(self, reading: SensorReading) -> None:
+        """Update the occupancy map for a sensor reading"""
 
-        # First: construct the estimated hits from each sensor reading.
-        for r in readings:
-            hit_loc: Coords
-            if r.direction.value == Cardinal.NORTH:
-                hit_loc = Coords(x, y + r.R)
-            elif r.direction.value == Cardinal.EAST:
-                hit_loc = Coords(x + r.R, y)
-            elif r.direction.value == Cardinal.SOUTH:
-                hit_loc = Coords(x, y - r.R)
-            elif r.direction.value == Cardinal.WEST:
-                hit_loc = Coords(x - r.R, y)
-            else:
-                raise ValueError("Error: Cardinal direction not in sensor reading")
-            hits.append(HitBelief(hit_loc, r.direction))
+        # position of sonar center. Defined as the agent believed location.
+        s = self.location_belief
 
-        # Iterate through the occupancy grid.
-        cell_width = self.map.cell_width
-        cell_height = self.map.cell_height
-
-        env_top = self.env_height / 2
-        env_left = -self.env_width / 2
-
-        # remember, this goes from TOP DOWN, LEFT TO RIGHT.
-        # Thus, those ranges at the far left would be in the negatives, and those at the far right would be in the positives.
         for y in range(len(self.map.grid)):
             for x in range(len(self.map.grid[y])):
-                # calculate the nodes bounds based on cell height and width. This method, rather than saving bounds for each cell, was suggested by ChatGPT.
-                top = env_top - (cell_height * y)
-                bottom = top - cell_height
-                left = env_left + (cell_width * x)
-                right = left + cell_width
+                # point. The center of each node.
+                # calculates the x and y values of the center of each node.
+                # the x + .5 is basically saying, get us to the leftmost bound of this node, then half the cell width.
+                p_x = (-self.map.env_width/2) + (self.map.cell_width * (x + 0.5))
+                p_y = (-self.map.env_height/2) + (self.map.cell_height * (y + 0.5))
+                p = Coords(p_x, p_y)
+                # delta is the distance from p to s.
+                delta = dist_between_points(p, s)
+                # calculate theta. We do this by creating a triangle with p and s.
 
-                # check all the hits
-                for hit in hits:
-                    if hit.direction.value == Cardinal.NORTH or hit.direction.value == Cardinal.SOUTH:
-                        # Ensure that this node is even in the same x range.
+                occ_probability: float = 0
+                emp_probability: float = 0
+                new: OccupancyNode
+                # set final occupation value.
+                if occ_probability >= emp_probability:
+                    new = OccupancyNode(occ_probability)
+                else:
+                    # otherwise, occ < emp_probability
+                    new = OccupancyNode(-emp_probability)
 
-                        # Check if the hit is within this square. If so, we update the probability of the Occupancy.
-                        # Check if the square is passed through the hit beam, but not the hit itself. Update the prbability of empty.
-                        # Otherwise, keep at 0. It is unknown.
-                        pass
-
+                self.map.set_node(y, x, new)
