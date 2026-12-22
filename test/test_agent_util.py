@@ -1,4 +1,4 @@
-from simulator.agent.util import calculate_theta
+from simulator.agent.util import angle_of_line_and_axis
 from simulator.schema.coords import Coords
 from simulator.schema.heading import Cardinal, Heading
 
@@ -9,7 +9,7 @@ def test_calculate_theta_horizontal():
 
     direction = Heading(Cardinal.WEST)
 
-    result = calculate_theta(s, p, direction)
+    result = angle_of_line_and_axis(s, p, direction)
     assert round(result, 4) == .5880
 
 def test_caluclate_theta_vertical():
@@ -18,5 +18,5 @@ def test_caluclate_theta_vertical():
 
     direction = Heading(Cardinal.NORTH)
 
-    result = calculate_theta(s, p, direction)
+    result = angle_of_line_and_axis(s, p, direction)
     assert round(result, 4) == .8961

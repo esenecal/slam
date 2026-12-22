@@ -17,7 +17,7 @@ class OccupancyGrid:
 
         # https://www.geeksforgeeks.org/python/python-which-is-faster-to-initialize-lists/
         self.grid = [
-            [OccupancyNode(0) for x in range(num_cols)] for y in range(num_rows)
+            [OccupancyNode(0, 0, 0) for x in range(num_cols)] for y in range(num_rows)
         ]
 
         self.env_width = env_width

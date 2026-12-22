@@ -4,7 +4,7 @@ from simulator.schema.coords import Coords
 from simulator.schema.heading import Cardinal, Heading
 
 
-def calculate_theta(s: Coords, p: Coords, direction: Heading) -> float:
+def angle_of_line_and_axis(s: Coords, p: Coords, direction: Heading) -> float:
     """Calculates and returns the angle between point and a main beam axis. RETURNS IN RADIANS
 
     s: sensor location
