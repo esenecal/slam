@@ -94,12 +94,12 @@ class Agent:
 
                 occ_probability: float = 0
                 emp_probability: float = 0
-                new: OccupancyNode
+                new_node: OccupancyNode
                 # set final occupation value.
                 if occ_probability >= emp_probability:
-                    new = OccupancyNode(occ_probability)
+                    new_node = OccupancyNode(occ_probability)
                 else:
                     # otherwise, occ < emp_probability
-                    new = OccupancyNode(-emp_probability)
+                    new_node = OccupancyNode(-emp_probability)
 
-                self.map.set_node(y, x, new)
+                self.map.set_node(y, x, new_node)
