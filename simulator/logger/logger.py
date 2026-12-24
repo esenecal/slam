@@ -14,13 +14,19 @@ class Logger:
         self.state_csv = open(self.file_path + "_state.csv", 'w', newline='')
         self.state_writer = csv.writer(self.state_csv)
 
+        self.occupancy_csv = open(self.file_path + "_occupancy.csv", 'w', newline='')
+        self.occupancy_writer = csv.writer(self.occupancy_csv)
+
         # Initial description
         self.state_writer.writerow(["step", "agent_location", "location_belief"])
+        self.occupancy_writer.writerow(["step", "occupancy_map"])
 
     def close(self):
         # example code this was based off of was provided by google search AI.
         if not self.state_csv.closed:
             self.state_csv.close()
+        if not self.occupancy_csv.closed:
+            self.occupancy_csv.close()
 
     def log_environment(self, env: Environment):
         """Called once at the beginning of the run to log environment data"""
@@ -39,3 +45,4 @@ class Logger:
     def log_step(self, step: int, env: Environment, agent: Agent):
         # log the state at one step.
         self.state_writer.writerow([step, env.agent_location, agent.location_belief])
+        self.occupancy_writer.writerow([step, agent.map.grid])

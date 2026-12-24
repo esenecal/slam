@@ -139,7 +139,11 @@ class Agent:
                 node = self.map.grid[y][x]
                 
                 # Normalize.
-                occ_k_grid[y][x] = occ_k_grid[y][x] / sum_occ
+                if sum_occ == 0:
+                    # This element must also be 0, so... keep it.
+                    occ_k_grid[y][x] = 0
+                else:
+                    occ_k_grid[y][x] = occ_k_grid[y][x] / sum_occ
                 # Enhance occupied values.
                 node.occ = node.occ + occ_k_grid[y][x] - node.occ * occ_k_grid[y][x]
 

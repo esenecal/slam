@@ -38,15 +38,14 @@ class MappingRun(Run):
             # update location belief to be according to the movement.
             self.agent.update_location_belief(next_move)
 
-            # get new readings.
+            # Get new readings. These just return the distance detected.
             north = sensor(self.env, Heading(Cardinal.NORTH))
             east = sensor(self.env, Heading(Cardinal.EAST))
             south = sensor(self.env, Heading(Cardinal.SOUTH))
             west = sensor(self.env, Heading(Cardinal.WEST))
             readings = [north, east, south, west]
 
-
-            # update sensor readings.
+            # Update occupancy grid.
             for r in readings:
                 self.agent.update_occupancy(r)
 

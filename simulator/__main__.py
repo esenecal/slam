@@ -24,8 +24,8 @@ def main():
     agent = Agent(
         Coords(0, 0),
         0.1,
-        10,
-        10,
+        30,
+        30,
         env.width,
         env.height,
         SonarConfig(.1, math.radians(30), .2)

@@ -1,4 +1,5 @@
 from dataclasses import dataclass
+from typing import Any
 
 
 @dataclass
@@ -28,3 +29,6 @@ class OccupancyNode:
         self.probability = probability
         self.emp = emp
         self.occ = occ
+
+    def __repr__(self) -> str:
+        return f"({self.probability},{self.emp},{self.occ})"
