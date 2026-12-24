@@ -43,6 +43,12 @@ class MappingRun(Run):
             east = sensor(self.env, Heading(Cardinal.EAST))
             south = sensor(self.env, Heading(Cardinal.SOUTH))
             west = sensor(self.env, Heading(Cardinal.WEST))
+            readings = [north, east, south, west]
+
+
+            # update sensor readings.
+            for r in readings:
+                self.agent.update_occupancy(r)
 
             # log
             self.logger.log_step(i, self.env, self.agent)

@@ -1,3 +1,5 @@
+import math
+
 from simulator.agent.agent import Agent
 from simulator.environment.environment import Environment
 from simulator.environment.schema.rectangle_obstacle import RectangleObstacle
@@ -5,6 +7,7 @@ from simulator.logger.logger import Logger
 from simulator.runs.interfaces.run import Run
 from simulator.runs.mapping_run import MappingRun
 from simulator.schema.coords import Coords
+from simulator.schema.sonar_config import SonarConfig
 
 
 def main():
@@ -18,7 +21,15 @@ def main():
         RectangleObstacle(Coords(2, -4), Coords(3, -2)),
     }
     env = Environment(16, 16, Coords(0, 0), obstacles)
-    agent = Agent(Coords(0, 0), 0.1, 10, 10, env.width, env.height)
+    agent = Agent(
+        Coords(0, 0),
+        0.1,
+        10,
+        10,
+        env.width,
+        env.height,
+        SonarConfig(.1, math.radians(30), .2)
+    )
 
     # Plotting
 
