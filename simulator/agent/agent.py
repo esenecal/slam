@@ -85,6 +85,13 @@ class Agent:
         # position of sonar center. Defined as the agent believed location.
         s = self.location_belief
 
+        # the sum of all occupancy probabilities for normalization.
+        sum_occ: float = 0
+        # Contains all the occupied probabilities for this reading.
+        occ_k_grid: list[list[float]] = [
+            [0 for x in range(len(self.map.grid[y]))] for y in range(len(self.map.grid))
+        ]
+
         for y in range(len(self.map.grid)):
             for x in range(len(self.map.grid[y])):
                 # point. The center of each node.
@@ -108,7 +115,7 @@ class Agent:
                     omega=self.sonar_config.beam_aperture,
                 )
                 # calculate the occupied probability of this node.
-                occ_k: float = probability_occupied(
+                occ_k = probability_occupied(
                     delta=delta,
                     R=reading.R,
                     epsilon=self.sonar_config.sonar_deviation,
@@ -118,21 +125,30 @@ class Agent:
 
                 current = self.map.get_node(y, x)
                 # Superposition of empty areas (p.119)
-                emp_updated = current.emp + emp_k - current.emp * emp_k
+                current.emp = current.emp + emp_k - current.emp * emp_k
 
                 # Superposition of occupied areas (p.119)
-                # cancel
-                occ_k = occ_k * (1-emp_updated)
-                # normalize
-                occ_k = occ_k
+                # Cancel--for areas that have a likelihood of being empty, reduce the probability that they are occupied.
+                occ_k_grid[y][x] = occ_k * (1-current.emp)
 
-                occ_updated = 0
+                # Add to sum of all occupancy probabilities for this reading for normalization.
+                sum_occ += occ_k
+                
+        for y in range(len(self.map.grid)):
+            for x in range(len(self.map.grid[y])):
+                node = self.map.grid[y][x]
+                
+                # Normalize.
+                occ_k_grid[y][x] = occ_k_grid[y][x] / sum_occ
+                # Enhance occupied values.
+                node.occ = node.occ + occ_k_grid[y][x] - node.occ * occ_k_grid[y][x]
+
                 new_node: OccupancyNode
                 # set final occupation value.
-                if occ_probability >= emp_probability:
-                    new_node = OccupancyNode(occ_probability, emp_updated, occ_updated)
+                if node.occ >= node.emp:
+                    new_node = OccupancyNode(node.occ, node.emp, node.occ)
                 else:
                     # otherwise, occ < emp_probability
-                    new_node = OccupancyNode(-emp_probability, emp_updated, occ_updated)
+                    new_node = OccupancyNode(-node.emp, node.emp, node.occ)
 
                 self.map.set_node(y, x, new_node)
