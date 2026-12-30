@@ -106,11 +106,24 @@ class SimLoader:
     def convert_str_to_map(string: str) -> OccupancyMap:
         # split into each row
 
-        rows = re.finditer("\\[((-?\\d+\\.?\\d*)(,\\s)?)+\\]", string)
+        occ_map: list[list[float]] = []
 
-        print(rows)
+        # ChatGPT-6 Luna helped identify the necessity for ?: to except capture groups.
+        rows = re.findall("\\[(?:(?:-?\\d+\\.?\\d*)(?:,\\s)?)+\\]", string)
 
         # split along commas to get the values.
+        for row in rows:
+            # take off the first and last bracket.
+            if row[0] != "[" or row[-1] != "]":
+                raise ValueError("First or last char in string is not a bracket.")
+            no_brackets = row[1:-1]
+            # https://www.w3schools.com/python/ref_string_split.asp
+            # https://stackoverflow.com/questions/1614236/how-do-i-convert-all-of-the-items-in-a-list-to-floats
+            # split along commas to get the values.
+            nums = [float(i) for i in no_brackets.split(",")]
+            occ_map.append(nums)
+            
+        return OccupancyMap(occ_map)
 
     @staticmethod
     def convert_str_to_coords(string: str) -> Coords:

@@ -16,6 +16,10 @@ Run the command
 
 to generate an animation.
 
+## AI Use
+
+AI was used in debugging and general information; for instance, finding errors for certain cases, or debugging regex.
+
 ## Resources
 
 - H. Moravec and A. Elfes, "High resolution maps from wide angle sonar," Proceedings. 1985 IEEE International Conference on Robotics and Automation, St. Louis, MO, USA, 1985, pp. 116-121, doi: 10.1109/ROBOT.1985.1087316.
