@@ -68,3 +68,11 @@ def test_read_env():
         RectangleObstacle(Coords(-4, -4), Coords(-3, -3)),
         RectangleObstacle(Coords(-2, -3), Coords(0, -2)),
     }
+
+def test_convert_str_to_map():
+
+    occupancy = "[[0, 1, 0, 0.0, 0.001, 0.1234]]"
+
+    conversion = SimLoader.convert_str_to_map(occupancy)
+
+    assert False

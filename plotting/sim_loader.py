@@ -2,6 +2,8 @@ import csv
 import re
 
 from plotting.schema.environment_data import EnvironmentData
+from plotting.schema.occupancy_map import OccupancyMap
+from plotting.schema.occupancy_map_steps import OccupancyMapSteps
 from plotting.schema.state_data import StateData
 from simulator.environment.schema.rectangle_obstacle import RectangleObstacle
 from simulator.schema.coords import Coords
@@ -82,6 +84,33 @@ class SimLoader:
         #     raise ValueError("Number of steps for agent_location and location_belief are not the same.")
 
         return StateData(agent_loc_steps, loc_belief_steps)
+
+    def read_occupancy(self) -> OccupancyMapSteps:
+        """Read the *_occupancy.csv file and return a list of 2 dimensional maps, containing -1 to 1 values.
+        """
+
+        occupancy_map_steps: list[OccupancyMap] = []
+
+        with open(self.stub + "_occupancy.csv") as o:
+            # list of all rows in occupancy.csv
+            row_list = list(csv.reader(o))
+
+            for i in range(1, len(row_list)):
+                # for each row, construct the steps.
+                row = row_list[i]
+                occupancy_map_steps.append(self.convert_str_to_map(row[1]))
+
+        return OccupancyMapSteps(occupancy_map_steps)      
+
+    @staticmethod
+    def convert_str_to_map(string: str) -> OccupancyMap:
+        # split into each row
+
+        rows = re.finditer("\\[((-?\\d+\\.?\\d*)(,\\s)?)+\\]", string)
+
+        print(rows)
+
+        # split along commas to get the values.
 
     @staticmethod
     def convert_str_to_coords(string: str) -> Coords:
