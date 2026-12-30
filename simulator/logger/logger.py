@@ -45,4 +45,11 @@ class Logger:
     def log_step(self, step: int, env: Environment, agent: Agent):
         # log the state at one step.
         self.state_writer.writerow([step, env.agent_location, agent.location_belief])
-        self.occupancy_writer.writerow([step, agent.map.grid])
+
+        # only record the -1-1 probability value.
+        probability_map: list[list[float]] = [
+                [
+                    agent.map.grid[y][x].probability for x in range(len(agent.map.grid[y]))
+                ] for y in range(len(agent.map.grid))
+            ]
+        self.occupancy_writer.writerow([step, probability_map])

@@ -1,3 +1,5 @@
+import numpy as np
+
 from simulator.agent.occupancy_grid.occupancy_grid import OccupancyGrid
 from simulator.agent.occupancy_grid.occupancy_node import OccupancyNode
 from simulator.agent.probability_functions import (
@@ -148,7 +150,14 @@ class Agent:
                 node.occ = node.occ + occ_k_grid[y][x] - node.occ * occ_k_grid[y][x]
 
                 new_node: OccupancyNode
-                # set final occupation value.
+                # set final occupation value and replace the node.
+
+                # convert np values to float if needed.
+                if isinstance(node.occ, np.float64):
+                    node.occ = node.occ.item()
+                if isinstance(node.emp, np.float64):
+                    node.emp = node.emp.item()
+                
                 if node.occ >= node.emp:
                     new_node = OccupancyNode(node.occ, node.emp, node.occ)
                 else:
