@@ -20,17 +20,23 @@ class PlotSim:
         self.interval = interval
 
         # Load the steps and whatnot
+        print("Begin env load")
         self.env: EnvironmentData = sim_loader.read_env()
+        print("Begin state load")
         self.state_data: StateData = sim_loader.read_state()
+        print("Begin occ load")
         self.occ_data: OccupancyMapData = sim_loader.read_occupancy()
+        print("Done loading")
 
-        # create matplotlib subplots.
-        self.fig, self.ax = plt.subplots()
+        # create matplotlib subplots, horizontally placed.
+        self.fig, (self.ax1, self.ax2) = plt.subplots(1, 2)
 
+        self.agent_loc_scat = self.ax1.scatter([], [], c="blue", zorder=10)
+        self.loc_bel_scat = self.ax1.scatter([], [], c="green", s=20, zorder=20)
+        self.occupancy_map = self.ax2.imshow([])
 
-        self.agent_loc_scat = self.ax.scatter([], [], c="blue", zorder=10)
-        self.loc_bel_scat = self.ax.scatter([], [], c="green", s=20, zorder=20)
-        self.ax.grid(True)
+        self.ax1.grid(True)
+        self.ax2.grid(True)
 
     def plot_environment(self) -> None:
         """Plot the environment as the background of the animation."""
@@ -47,13 +53,19 @@ class PlotSim:
                 height=rect_h,
                 color="black",
             )
-            self.ax.add_patch(rect)
+            self.ax1.add_patch(rect)
 
-            # set limits to the environment dimensions.
-        self.ax.set_xlim(self.env.left_bound, self.env.right_bound)
-        self.ax.set_ylim(self.env.bottom_bound, self.env.top_bound)
+        # set limits to the environment dimensions.
+        self.ax1.set_xlim(self.env.left_bound, self.env.right_bound)
+        self.ax1.set_ylim(self.env.bottom_bound, self.env.top_bound)
 
-        self.ax.set_box_aspect(1)
+        self.ax1.set_box_aspect(1)
+
+        # set limits and whatnot for the second axis.
+        self.ax2.set_xlim(self.env.left_bound, self.env.right_bound)
+        self.ax2.set_ylim(self.env.bottom_bound, self.env.top_bound)
+
+        self.ax2.set_box_aspect(1)
 
     def plot_state(self, frame) -> None:
         """Plot an animation of the state."""
@@ -62,6 +74,9 @@ class PlotSim:
 
         loc_bel = self.state_data.loc_bel_steps[frame]
         self.loc_bel_scat.set_offsets(np.array([loc_bel.x, loc_bel.y]))
+
+    def plot_occupancy(self, frame) -> None:
+        pass
 
     def save_animation(self, path: str, filename: str):
         ani = animation.FuncAnimation(
@@ -75,6 +90,11 @@ class PlotSim:
         )
         # save file.
         ani.save(filename=path + "/" + filename + ".gif", writer="pillow")
+
+    # def save_occupancy_animation(self, path: str, filename: str):
+    #     ani = animation.FuncAnimation(
+    #         fig=
+    #     )
 
     def show_plot(self):
         plt.show()
