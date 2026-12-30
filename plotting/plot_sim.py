@@ -4,6 +4,7 @@ from matplotlib import pyplot as plt
 from matplotlib.patches import Rectangle
 
 from plotting.schema.environment_data import EnvironmentData
+from plotting.schema.occupancy_map_data import OccupancyMapData
 from plotting.schema.state_data import StateData
 from plotting.sim_loader import SimLoader
 
@@ -21,6 +22,7 @@ class PlotSim:
         # Load the steps and whatnot
         self.env: EnvironmentData = sim_loader.read_env()
         self.state_data: StateData = sim_loader.read_state()
+        self.occ_data: OccupancyMapData = sim_loader.read_occupancy()
 
         # create matplotlib subplots.
         self.fig, self.ax = plt.subplots()

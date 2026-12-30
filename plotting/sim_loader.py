@@ -3,7 +3,7 @@ import re
 
 from plotting.schema.environment_data import EnvironmentData
 from plotting.schema.occupancy_map import OccupancyMap
-from plotting.schema.occupancy_map_steps import OccupancyMapSteps
+from plotting.schema.occupancy_map_data import OccupancyMapData
 from plotting.schema.state_data import StateData
 from simulator.environment.schema.rectangle_obstacle import RectangleObstacle
 from simulator.schema.coords import Coords
@@ -85,7 +85,7 @@ class SimLoader:
 
         return StateData(agent_loc_steps, loc_belief_steps)
 
-    def read_occupancy(self) -> OccupancyMapSteps:
+    def read_occupancy(self) -> OccupancyMapData:
         """Read the *_occupancy.csv file and return a list of 2 dimensional maps, containing -1 to 1 values.
         """
 
@@ -100,7 +100,7 @@ class SimLoader:
                 row = row_list[i]
                 occupancy_map_steps.append(self.convert_str_to_map(row[1]))
 
-        return OccupancyMapSteps(occupancy_map_steps)      
+        return OccupancyMapData(occupancy_map_steps)      
 
     @staticmethod
     def convert_str_to_map(string: str) -> OccupancyMap:
