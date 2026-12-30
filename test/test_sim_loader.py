@@ -1,6 +1,7 @@
 import pytest
 
 from plotting.schema.occupancy_map import OccupancyMap
+from plotting.schema.occupancy_map_steps import OccupancyMapSteps
 from plotting.sim_loader import SimLoader
 from simulator.environment.schema.rectangle_obstacle import RectangleObstacle
 from simulator.schema.coords import Coords
@@ -80,3 +81,14 @@ def test_convert_str_to_map():
         [0, 1, 0, 0.0, 0.001, 0.1234],
         [1, 1, 1, 1, 1, 1]
     ])
+
+def test_read_occupancy():
+
+    loader = SimLoader("test/sim_loader_input", "test_1")
+
+    occ_steps = loader.read_occupancy()
+
+    assert OccupancyMapSteps([
+        OccupancyMap([[0, 1, 0, 0.0, 0.001, 0.1234], [1, 1, 1, 1, 1, 1]]),
+        OccupancyMap([[0, 1, 0, 0.0, 0.001, 0.1234], [2, 2, 1, 1, 1, 1]])
+    ]) == occ_steps
