@@ -99,6 +99,7 @@ class SimLoader:
                 # for each row, construct the steps.
                 row = row_list[i]
                 occupancy_map_steps.append(self.convert_str_to_map(row[1]))
+                print(f"Row {i} done.")
 
         return OccupancyMapData(occupancy_map_steps)      
 
@@ -109,7 +110,7 @@ class SimLoader:
         occ_map: list[list[float]] = []
 
         # ChatGPT-6 Luna helped identify the necessity for ?: to except capture groups.
-        rows = re.findall("\\[(?:(?:-?\\d+\\.?\\d*)(?:,\\s)?)+\\]", string)
+        rows = re.findall(r"\[(?:(?:-?0\.[0-9]+|0|1|-1)(?:, )?)+\]", string)
 
         # split along commas to get the values.
         for row in rows:

@@ -18,7 +18,7 @@ to generate an animation.
 
 ## AI Use
 
-AI was used in debugging and general information; for instance, finding errors for certain cases, or debugging regex.
+AI was used in debugging and general information; for instance, finding errors for certain cases, or debugging regex (such as identifying a case of catastrophic backtracking).
 
 ## Resources
 
