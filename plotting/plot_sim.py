@@ -33,7 +33,14 @@ class PlotSim:
 
         self.agent_loc_scat = self.ax1.scatter([], [], c="blue", zorder=10)
         self.loc_bel_scat = self.ax1.scatter([], [], c="green", s=20, zorder=20)
-        self.occupancy_map = self.ax2.imshow([])
+        # https://stackoverflow.com/questions/10713004/find-length-of-2d-array-python
+        self.occupancy_map = self.ax2.imshow(np.array(self.occ_data.steps[0].map))
+        # luna-6 helped explain that I need to use set_clim.
+        # https://matplotlib.org/stable/api/_as_gen/matplotlib.pyplot.clim.html
+        self.occupancy_map.set_clim(-1, 1)
+
+        print(len(self.state_data.agent_loc_steps))
+        print(len(self.occ_data.steps))
 
         self.ax1.grid(True)
         self.ax2.grid(True)
@@ -61,9 +68,12 @@ class PlotSim:
 
         self.ax1.set_box_aspect(1)
 
-        # set limits and whatnot for the second axis.
+        # set limits and whatnot for the second axis and imshow.
         self.ax2.set_xlim(self.env.left_bound, self.env.right_bound)
         self.ax2.set_ylim(self.env.bottom_bound, self.env.top_bound)
+        # Chat GPT luna 6 helped me realize I needed to alter the extent.
+        # https://stackoverflow.com/questions/32772618/how-do-i-update-the-extent-of-imshow-in-matplotlib
+        self.occupancy_map.set_extent((self.env.left_bound, self.env.right_bound, self.env.bottom_bound, self.env.top_bound))
 
         self.ax2.set_box_aspect(1)
 
@@ -75,8 +85,9 @@ class PlotSim:
         loc_bel = self.state_data.loc_bel_steps[frame]
         self.loc_bel_scat.set_offsets(np.array([loc_bel.x, loc_bel.y]))
 
-    def plot_occupancy(self, frame) -> None:
-        pass
+        # DuckDuckGo AI helped provide the set_data.
+        occ = np.array(self.occ_data.steps[frame].map)
+        self.occupancy_map.set_data(occ)
 
     def save_animation(self, path: str, filename: str):
         ani = animation.FuncAnimation(
